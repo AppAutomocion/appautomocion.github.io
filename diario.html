@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cronología de las 15 sesiones, avances, acuerdos y estado del grupo de trabajo App Automoción del IES San José.">
+  <title>Diario de trabajo | App Automoción · IES San José</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="App Automoción · IES San José — Ir al inicio">
+        <span class="brand-logo-wrap" data-logo-wrap>
+          <img
+            src="assets/img/logo-app.png"
+            alt="Logotipo de App Automoción"
+            class="brand-logo-img"
+            data-logo-img
+          >
+          <span class="brand-logo-fallback" aria-hidden="true">APP AUTO</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">App Automoción</span>
+          <span class="brand-subtitle">IES San José · Badajoz · 2026/2027</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="navegacion-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="navegacion-principal" data-site-nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+          <li><a class="nav-link" href="diario.html" aria-current="page">Diario de trabajo</a></li>
+          <li><a class="nav-link" href="aplicacion.html">La aplicación</a></li>
+          <li><a class="nav-link" href="resultados.html">Resultados</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" style="color: #FFD2C2;">Seguimiento cronológico</span>
+        <h1>Diario de trabajo</h1>
+        <p>
+          Registro público de las 15 sesiones del grupo de trabajo: avances reales, acuerdos adoptados y
+          planificación prevista, manteniendo separados los datos internos y privados del centro.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="region" aria-label="Filtros del diario de trabajo">
+          <div class="filter-buttons">
+            <button type="button" class="filter-btn is-active" data-filter="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filter-btn" data-filter="realizada" aria-pressed="false">Realizadas</button>
+            <button type="button" class="filter-btn" data-filter="en-proceso" aria-pressed="false">En proceso</button>
+            <button type="button" class="filter-btn" data-filter="prevista" aria-pressed="false">Previstas</button>
+          </div>
+          <span data-diario-count style="font-size: 0.9rem; font-weight: 600; color: var(--color-ink-muted);">
+            Cargando sesiones…
+          </span>
+        </div>
+
+        <div class="timeline" data-diario-list aria-live="polite">
+          <div class="notice-box"><p>Cargando cronología de sesiones…</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-box" data-logo-wrap>
+            <img
+              src="assets/img/logo-ies-san-jose.png"
+              alt="Logotipo oficial del IES San José de Badajoz"
+              class="footer-logo-img"
+              data-logo-img
+            >
+            <span class="footer-logo-fallback">IES San José · Badajoz</span>
+          </div>
+          <p style="margin: 0; font-size: 0.92rem; max-width: 38ch;">
+            Grupo de trabajo de digitalización de la gestión del inventario de los talleres de Automoción.
+            Departamento de Transporte y Mantenimiento de Vehículos · IES San José (Badajoz).
+          </p>
+        </div>
+
+        <div>
+          <h3>Secciones</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="diario.html">Diario de trabajo</a></li>
+            <li><a href="aplicacion.html">La aplicación</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Seguridad y transparencia</h3>
+          <p style="margin: 0 0 0.75rem; font-size: 0.88rem;">
+            Web pública de difusión educativa. La aplicación real de inventario, sus bases de datos,
+            ubicaciones y existencias son de uso estrictamente privado.
+          </p>
+          <p style="margin: 0; font-size: 0.82rem; opacity: 0.9; line-height: 1.55;">
+            Grupo de Trabajo 6377 · CPR de Badajoz<br>
+            Coordinación: Cristina María Ramos García · ITED<br>
+            Curso 2026/2027 · <a href="https://formacion.educarex.es/wp-content/uploads/sites/13/2026/09/Instruccion-7_2026-GT_SEM-curso-26_27F-1.pdf" target="_blank" rel="noopener noreferrer" style="color: #FFFFFF; text-decoration: underline;">Instrucción 7/2026</a> · v1.0.1
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026/2027 Grupo de Trabajo App Automoción · IES San José (Badajoz)</span>
+        <span>Publicado en GitHub Pages · Dominio previsto: appautomocion.sanjosebadajoz.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/sesiones.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/diario.js"></script>
+</body>
+</html>
