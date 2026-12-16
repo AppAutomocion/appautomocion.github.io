@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes de la web pública del proyecto **App Automoción · IES San José (Badajoz)** se documentarán en este archivo.
 
+## [1.1.0] - 2026-12-17
+- Revisión de las cinco páginas, equipo por apellidos, cabecera móvil y pie institucional.
+- Diario actualizado en las sesiones 01 y 02. La fecha de cierre del diario se separa de la planificación.
+- Se retiran la demostración ficticia y los avisos repetidos.
+
 ## [1.0.1] - 2026-12-16
 ### Añadido / Actualizado
 - **Inicio:** añadido el identificador `Grupo de Trabajo 6377` junto a la referencia al `CPR de Badajoz` en el panel «Resumen del Grupo de Trabajo».
