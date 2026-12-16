@@ -77,7 +77,7 @@
           "<div class='session-header'>" +
             "<div class='session-meta'>" +
               "<span class='session-number'>Sesión " + String(s.numero).padStart(2, "0") + "</span>" +
-              "<span>Fecha: " + escapeHtml(s.fecha) + "</span>" +
+              "<span>" + (s.fechaCierre ? (s.estado === "realizada" ? "Fecha de cierre: " : "Fecha de cierre prevista: ") : "Fecha: ") + escapeHtml(s.fechaCierre || s.fecha) + "</span>" +
               "<span>· " + escapeHtml(s.horas) + " h</span>" +
             "</div>" +
             "<span class='badge " + st.cls + "'>" + st.label + "</span>" +
