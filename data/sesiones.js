@@ -28,8 +28,8 @@ window.PROYECTO_CONFIG = {
   horasTotales: 30,
   sesionesTotales: 15,
   participantes: 8,
-  versionWeb: "1.0.1",
-  ultimaActualizacion: "16/12/2026"
+  versionWeb: "1.1.0",
+  ultimaActualizacion: "17/12/2026"
 };
 
 window.PROYECTO_SESIONES = [
@@ -40,27 +40,27 @@ window.PROYECTO_SESIONES = [
     horas: 2,
     titulo: "Acuerdos iniciales, organización del grupo y calendario",
     estado: "realizada",
-    resumen: "Constitución formal del grupo de trabajo del Departamento de Transporte y Mantenimiento de Vehículos, revisión de la dinámica de funcionamiento, aprobación del calendario de 15 sesiones (30 horas) y valoración inicial de propuestas de identidad visual.",
+    resumen: "Organizamos el grupo de trabajo de la Familia Profesional de Transporte y Mantenimiento de Vehículos (TMV), aprobamos el calendario de las 15 sesiones y valoramos las primeras propuestas de logotipo.",
     acuerdos: [
       "Organizar las sesiones en bloques de trabajo colaborativo de acuerdo con la disponibilidad común del grupo y la temporalización aprobada.",
       "Aprobar la temporalización de las 15 sesiones (30 horas totales) para el curso 2026/2027.",
-      "Organizar el espacio web público de difusión y la unidad documental privada de trabajo en Google Drive.",
+      "Crear un portafolio del proyecto en Google Sites y una unidad compartida en Google Drive para la documentación interna.",
       "Valorar las propuestas de logotipo y paleta cromática tomando como referencia la identidad visual del IES San José.",
-      "Dejar constancia del interés del Departamento de Fabricación Mecánica para valorar su participación en el próximo curso."
+      "El Departamento de Fabricación Mecánica solicitó incorporarse al grupo cuando ya había finalizado el plazo. Dejamos constancia de su interés para el próximo curso."
     ],
     imagenes: []
   },
   {
     numero: 2,
     fecha: "16/12/2026",
-    tramo: "Sesión de cierre de diciembre",
+    fechaCierre: "18/12/2026",
     horas: 2,
-    titulo: "Acuerdos de diciembre, estructura de datos y puesta en marcha web",
+    titulo: "Identidad visual, web del proyecto y organización de los talleres",
     estado: "en-proceso",
-    resumen: "Revisión de la estructura de datos del inventario, definición definitiva de la identidad visual de la aplicación, esquematización funcional inicial y lanzamiento de la primera versión de la web pública del proyecto.",
+    resumen: "Hemos trabajado en la imagen y la estructura de la aplicación, acordado cómo clasificar los espacios de los talleres y publicado la primera versión de la web.",
     acuerdos: [
-      "Definición definitiva de la identidad visual y estructura general de la aplicación.",
-      "Revisión de categorías de herramientas, equipos y fungibles para la base de datos privada.",
+      "Definición de la identidad visual y de la estructura general de la aplicación.",
+      "Establecimiento de las categorías de zonas (aulas o espacios) y de ubicaciones (armarios y dependencias).",
       "Publicación de la versión inicial (v1.0.0) de la web pública de seguimiento del proyecto."
     ],
     imagenes: []
