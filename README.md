@@ -1,96 +1,40 @@
 # App Automoción · IES San José (Badajoz)
 
-Web pública de presentación, difusión y seguimiento del grupo de trabajo sobre digitalización de la gestión del inventario de los talleres de Automoción del **IES San José** de Badajoz (curso 2026/2027).
+<p align="center">
+  <img src="assets/img/logo-app.png" alt="App Automoción" width="160">
+</p>
 
-- **Repositorio:** `https://github.com/AppAutomocion/appautomocion.github.io`
-- **Dominio definitivo previsto:** `appautomocion.sanjosebadajoz.com`
-- **Tecnología:** HTML5, CSS3 y JavaScript puro (sin dependencias externas ni servicios de pago).
+<h1 align="center">App Automoción</h1>
 
----
+<p align="center">
+  <strong>IES San José de Badajoz · Curso 2026/2027</strong>
+</p>
 
-## 1. Estructura del proyecto
-
-```text
-.
-├── index.html                   # Inicio (presentación, indicadores y accesos)
-├── proyecto.html                # El proyecto (justificación, objetivos, metodología, herramientas, temporalización)
-├── diario.html                  # Diario de trabajo (filtros y cronología dinámica)
-├── aplicacion.html              # La aplicación (funcionalidades y ejemplo con datos ficticios)
-├── resultados.html              # Resultados (actualmente en desarrollo)
-├── data/
-│   └── sesiones.js              # Archivo central de datos de las 15 sesiones (editar aquí para actualizar avances)
-├── assets/
-│   ├── css/styles.css           # Hoja de estilos corporativa y responsive
-│   ├── js/main.js               # Navegación, progreso automático y tabla de temporalización
-│   ├── js/diario.js             # Renderizado y filtros del diario de trabajo
-│   └── img/                     # Logotipos originales e imágenes autorizadas
-├── .nojekyll                    # Desactiva procesamiento Jekyll en GitHub Pages
-├── CNAME.example                # Plantilla para activar el dominio propio
-├── CHANGELOG.md                 # Registro de versiones y cambios
-├── AGENTS.md                    # Reglas permanentes para futuras modificaciones asistidas por IA
-└── README.md                    # Esta guía
-```
+<p align="center">
+  Familia Profesional de Transporte y Mantenimiento de Vehículos (TMV)
+</p>
 
 ---
 
-## 2. Colocar los logotipos originales (paso obligatorio antes de publicar)
+Estamos desarrollando una aplicación para gestionar el inventario de herramientas, equipos y materiales fungibles de nuestros talleres de Automoción.
 
-Para respetar los logotipos originales sin regenerarlos ni alterar sus proporciones:
+En nuestra web compartimos los avances del grupo de trabajo y los resultados del proyecto.
 
-1. Copia el logotipo original de la aplicación en `assets/img/logo-app.png`.
-2. Copia el logotipo oficial del IES San José en `assets/img/logo-ies-san-jose.png`.
+## 🌐 [Visitar la web del proyecto](https://appautomocion.github.io/)
 
-La web detectará ambos archivos automáticamente y los mostrará sin deformar sus proporciones.
-
----
-
-## 3. Cómo actualizar el Diario de trabajo (sin tocar el diseño)
-
-Para añadir avances de una sesión o incorporar fotografías:
-
-1. Abre el archivo `data/sesiones.js`.
-2. Localiza la sesión correspondiente (`numero: 2`, `numero: 3`, etc.).
-3. Cambia `"estado"` a `"realizada"`, `"en-proceso"` o `"prevista"`.
-4. Actualiza `"resumen"` y añade elementos a la lista `"acuerdos"`.
-5. Si deseas añadir imágenes autorizadas o ilustrativas, cópialas en `assets/img/` y añádelas al array `"imagenes"`:
-
-```js
-imagenes: [
-  {
-    src: "assets/img/sesion-03-ejemplo.jpg",
-    alt: "Descripción accesible de la imagen",
-    pie: "Captura de prueba con datos ficticios",
-    ilustrativa: true
-  }
-]
-```
-
-6. Actualiza el archivo `CHANGELOG.md` indicando la fecha y el cambio realizado.
-
-> **Importante:** Al actualizar `data/sesiones.js`, se actualizan automáticamente la barra de progreso en `index.html`, la tabla de temporalización en `proyecto.html` y las tarjetas con filtros en `diario.html`.
+- 📋 [El proyecto](https://appautomocion.github.io/proyecto.html)
+- 📅 [Diario de trabajo](https://appautomocion.github.io/diario.html)
+- 📱 [La aplicación](https://appautomocion.github.io/aplicacion.html)
+- 📊 [Resultados](https://appautomocion.github.io/resultados.html)
 
 ---
 
-## 4. Publicación en GitHub Pages
+<p align="center">
+  <a href="https://iessanjoseba.educarex.es/">
+    <img src="assets/img/logo-ies-san-jose.png" alt="IES San José de Badajoz" width="120">
+  </a>
+</p>
 
-1. Descomprime el archivo ZIP y sube todo el contenido de la carpeta al repositorio `AppAutomocion/appautomocion.github.io` (rama `main`, raíz `/`).
-2. En GitHub, ve a **Settings → Pages**.
-3. En **Build and deployment**, selecciona **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
-4. Guarda los cambios. En 1–2 minutos la web estará disponible en `https://appautomocion.github.io`.
-
-### Activación del dominio definitivo (`appautomocion.sanjosebadajoz.com`)
-Cuando el registro DNS `CNAME` del centro apunte a `appautomocion.github.io`:
-1. Renombra el archivo `CNAME.example` a `CNAME`.
-2. En **Settings → Pages**, verifica el dominio personalizado y activa **Enforce HTTPS**.
-
----
-
-## 5. Seguridad y privacidad
-
-Esta web es **pública**. Antes de subir cualquier texto o imagen, comprueba que **NO** contiene:
-- Ubicaciones reales de herramientas o maquinaria.
-- Mapas o planos reales del taller.
-- Existencias o cantidades reales.
-- Fotografías que revelen la distribución interna de las instalaciones.
-- Datos personales, NIFs, firmas, credenciales o identificadores internos.
-- Enlaces a hojas de cálculo, carpetas de Drive o aplicaciones privadas.
+<p align="center">
+  <strong>Grupo de Trabajo 6377 · CPR de Badajoz</strong>
+</p>
