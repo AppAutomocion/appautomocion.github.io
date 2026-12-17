@@ -1,5 +1,3 @@
-# App Automoción · IES San José (Badajoz)
-
 <p align="center">
   <img src="assets/img/logo-app.png" alt="App Automoción" width="160">
 </p>
