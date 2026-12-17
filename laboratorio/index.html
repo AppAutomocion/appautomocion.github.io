@@ -30,7 +30,7 @@
   .aviso { color:var(--ambar); font-weight:600; }
   table { width:100%; border-collapse:collapse; font-size:.85rem; background:#fff; }
   th, td { border:1px solid #d9dee5; padding:4px 6px; text-align:left; vertical-align:top; }
-  #lectura { font-size:1.1rem; background:#fff; border-radius:8px; padding:10px; min-height:3em; word-break:break-all; }
+  #lectura { font-size:1.1rem; border-left:5px solid var(--azul); background:#fff; border-radius:8px; padding:10px; min-height:3em; word-break:break-all; }
   dl { display:grid; grid-template-columns: max-content 1fr; gap:2px 10px; margin:0; font-size:.9rem; }
   dt { font-weight:600; }
   dd { margin:0; word-break:break-word; }
@@ -64,7 +64,8 @@
 </section>
 
 <section>
-  <h2>3. Cámara</h2>
+  <h2>3. Cámara y lectura</h2>
+  <p class="peq"><strong>Paso 1:</strong> pulsa «Abrir cámara trasera». <strong>Paso 2:</strong> apunta a una etiqueta impresa; la lectura empieza sola y suena un pitido al leer. <strong>Paso 3:</strong> pulsa «Siguiente lectura» para la etiqueta siguiente.</p>
   <div class="fila">
     <select id="resolucion">
       <option value="640x480">640 × 480</option>
@@ -81,7 +82,7 @@
 </section>
 
 <section>
-  <h2>4. Escaneo en vivo</h2>
+  <h2>4. Lectura de códigos</h2>
   <div class="fila">
     <select id="motor">
       <option value="auto">Motor: automático</option>
@@ -89,9 +90,10 @@
       <option value="zxing">Motor: ZXing (respaldo)</option>
     </select>
     <button id="btnEscanear" disabled>Empezar lectura</button>
-    <button id="btnSiguiente" class="sec" disabled>Siguiente lectura</button>
+    <button id="btnSiguiente" disabled>Siguiente lectura</button>
+    <span id="contador" class="peq">Lecturas: 0</span>
   </div>
-  <p class="peq">Protocolo: pulsa "Empezar lectura", apunta a la etiqueta y espera el pitido. Anota la distancia y la luz en la observación. Para la siguiente etiqueta, pulsa "Siguiente lectura" (el cronómetro empieza de nuevo).</p>
+  <p class="peq">Antes de cada lectura puedes anotar la distancia y la luz en «Observación». Cada vez que pulsas «Siguiente lectura» el cronómetro empieza de nuevo.</p>
   <div class="fila">
     <input type="text" id="observacion" placeholder="Observación (ej.: 3 cm, 30 cm, luz taller)" maxlength="80" style="flex:1">
   </div>
@@ -118,7 +120,7 @@
   <textarea id="csvTexto" readonly placeholder="Si la descarga no funciona, el CSV aparece aquí para copiarlo."></textarea>
 </section>
 
-<p class="peq">App Automoción · IES San José · Grupo de Trabajo 6377 · laboratorio versión 0.2 · página de prueba, no es la aplicación. Lector de respaldo: barcode-detector y zxing-wasm (licencia MIT), zxing-cpp (Apache 2.0).</p>
+<p class="peq">App Automoción · IES San José · Grupo de Trabajo 6377 · laboratorio versión 0.3 · página de prueba, no es la aplicación. Lector de respaldo: barcode-detector y zxing-wasm (licencia MIT), zxing-cpp (Apache 2.0).</p>
 </main>
 
 <script type="module">
@@ -139,7 +141,7 @@ const CLAVE_LS = 'lab_p2p3_resultados';
 const INTERVALO_MS = 150; // unas 6-7 lecturas por segundo: suficiente y ligero para tabletas de 3 GB
 
 let stream = null, track = null, camaras = [], idxCamara = -1, linterna = false;
-let detector = null, motorActivo = '', escaneando = false, t0 = 0, temporizador = null, tAbrir = 0;
+let detector = null, motorActivo = '', escaneando = false, t0 = 0, temporizador = null, tAbrir = 0, primeraApertura = true;
 let resultados = cargar();
 
 // ---------- utilidades ----------
@@ -257,7 +259,9 @@ async function abrir() {
   $('estadoVisor').textContent = `${s.width || v.videoWidth}×${s.height || v.videoHeight}`;
   $('btnCambiar').disabled = camaras.length < 2; $('btnLinterna').disabled = !c.torch;
   $('btnParar').disabled = false; $('btnEscanear').disabled = false;
-  registrar({ motor: '-', formato: '-', tipo: 'APERTURA CÁMARA', valor: track.label || '', ms });
+  registrar({ motor: '-', formato: '-', tipo: primeraApertura ? 'APERTURA CÁMARA (1.ª vez, incluye permiso)' : 'APERTURA CÁMARA', valor: track.label || '', ms });
+  primeraApertura = false;
+  empezarEscaneo(); // la lectura empieza sola al abrir la cámara
 }
 
 function pararCamara() {
@@ -310,6 +314,7 @@ async function bucle() {
         div.append(b, document.createElement('br'), document.createTextNode(`${c.format} · ${tipo} · ${ms} ms · motor ${motorActivo}`));
         registrar({ motor: motorActivo, formato: c.format, tipo, valor: c.rawValue, ms });
         $('btnSiguiente').disabled = false;
+        div.append(document.createElement('br'), document.createTextNode('Pulsa «Siguiente lectura» para leer otra etiqueta.'));
         return;
       }
     } catch (e) { /* fotograma no válido: se sigue intentando */ }
@@ -351,6 +356,8 @@ function registrar(r) {
     resolucion: s.width ? `${s.width}x${s.height}` : '', observacion: $('observacion').value.trim()
   });
   guardar(); pintar();
+  const n = resultados.filter(x => !String(x.tipo).startsWith('APERTURA') && !String(x.tipo).startsWith('ERROR')).length;
+  $('contador').textContent = 'Lecturas: ' + n;
 }
 const COLS = ['n', 'hora', 'prueba', 'dispositivo', 'motor', 'formato', 'tipo', 'valor', 'ms', 'resolucion', 'observacion'];
 function pintar() {

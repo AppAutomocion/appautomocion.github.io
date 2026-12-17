@@ -2,6 +2,9 @@
 
 Todos los cambios relevantes de la web pública del proyecto **App Automoción · IES San José (Badajoz)** se documentarán en este archivo.
 
+## [1.2.1] - 2026-12-18
+- Laboratorio (v0.3): la lectura empieza sola al abrir la cámara, guía de tres pasos, contador de lecturas y aviso para pasar a la siguiente etiqueta. La primera apertura de la cámara se marca como «incluye permiso» para no confundir su tiempo con el de apertura.
+
 ## [1.2.0] - 2026-12-18
 - **Experimentación educativa (Prevista):** integrada la participación supervisada del alumnado de CFGS prevista en el Anexo II. Inicio: aviso específico. El proyecto: nuevo objetivo, sección «Participación supervisada del alumnado de CFGS» y aclaración de que el grupo lo forman solo docentes. Diario y temporalización: marca en las sesiones 5, 9, 13 y 14 (campo opcional `alumnado` en `data/sesiones.js`). Resultados: tarjeta de valoración prevista. Se presenta como prevista, no realizada.
 - **Laboratorio técnico (En proceso):** nueva subpágina `laboratorio/` con pruebas de cámara, QR y códigos de barras, hoja de etiquetas ficticias y lector de respaldo ZXing alojado en la propia web (`laboratorio/vendor/`, licencias MIT y Apache 2.0). Solo datos ficticios. Enlazada desde Inicio; el menú de 5 secciones no cambia.

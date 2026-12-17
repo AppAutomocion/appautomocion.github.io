@@ -30,7 +30,7 @@ window.PROYECTO_CONFIG = {
   horasTotales: 30,
   sesionesTotales: 15,
   participantes: 8, // docentes del GT; el alumnado no se cuenta como participante
-  versionWeb: "1.2.0",
+  versionWeb: "1.2.1",
   ultimaActualizacion: "17/12/2026"
 };
 
