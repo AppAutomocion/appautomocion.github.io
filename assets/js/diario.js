@@ -55,6 +55,16 @@
     );
   }
 
+  function renderAlumnado(texto) {
+    if (!texto) return "";
+    return (
+      "<div class='session-agreements'>" +
+        "<h4><span class='badge badge--prevista'>Prevista</span> Experimentación con alumnado de CFGS</h4>" +
+        "<p class='session-summary'>" + escapeHtml(texto) + " El alumnado no forma parte del grupo de trabajo.</p>" +
+      "</div>"
+    );
+  }
+
   function render(filter) {
     const filtered = filter === "todas"
       ? sesiones
@@ -85,6 +95,7 @@
           "<h3 class='session-title'>" + escapeHtml(s.titulo) + "</h3>" +
           "<p class='session-summary'>" + escapeHtml(s.resumen) + "</p>" +
           renderAgreements(s.acuerdos) +
+          renderAlumnado(s.alumnado) +
           renderGallery(s.imagenes) +
         "</article>"
       );

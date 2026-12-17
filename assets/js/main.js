@@ -78,7 +78,7 @@
         "<tr>" +
           "<td><strong>Sesión " + s.numero + "</strong></td>" +
           "<td>" + s.fecha + "</td>" +
-          "<td>" + s.titulo + "</td>" +
+          "<td>" + s.titulo + (s.alumnado ? " <span class='badge badge--prevista' title='Experimentación educativa prevista con alumnado de CFGS'>Con alumnado (prevista)</span>" : "") + "</td>" +
           "<td>" + s.horas + " h</td>" +
           "<td><span class='badge " + st.cls + "'>" + st.text + "</span></td>" +
         "</tr>"

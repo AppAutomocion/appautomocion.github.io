@@ -2,6 +2,14 @@
 
 Todos los cambios relevantes de la web pública del proyecto **App Automoción · IES San José (Badajoz)** se documentarán en este archivo.
 
+## [1.2.0] - 2026-12-18
+- **Experimentación educativa (Prevista):** integrada la participación supervisada del alumnado de CFGS prevista en el Anexo II. Inicio: aviso específico. El proyecto: nuevo objetivo, sección «Participación supervisada del alumnado de CFGS» y aclaración de que el grupo lo forman solo docentes. Diario y temporalización: marca en las sesiones 5, 9, 13 y 14 (campo opcional `alumnado` en `data/sesiones.js`). Resultados: tarjeta de valoración prevista. Se presenta como prevista, no realizada.
+- **Laboratorio técnico (En proceso):** nueva subpágina `laboratorio/` con pruebas de cámara, QR y códigos de barras, hoja de etiquetas ficticias y lector de respaldo ZXing alojado en la propia web (`laboratorio/vendor/`, licencias MIT y Apache 2.0). Solo datos ficticios. Enlazada desde Inicio; el menú de 5 secciones no cambia.
+- **Rendimiento:** copias ligeras de los logotipos (`logo-app-web.png`, `logo-ies-san-jose-web.png`), con la misma imagen y proporciones. Los originales se conservan sin cambios. Cada página pasa de unos 1,5 MB a unos 80 KB en logotipos.
+- **Icono y vista previa:** icono de pestaña y etiquetas para compartir el enlace (título, descripción e imagen del logotipo).
+- **Móvil:** las cabeceras del resumen de Inicio se apilan en pantallas estrechas.
+- Inicio: el indicador «Participantes» pasa a «Docentes del GT».
+
 ## [1.1.0] - 2026-12-17
 - Revisión de las cinco páginas, equipo por apellidos, cabecera móvil y pie institucional.
 - Diario actualizado en las sesiones 01 y 02. La fecha de cierre del diario se separa de la planificación.

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de cámara y escaneo (P2/P3)</title>
+<link rel="icon" type="image/png" href="../assets/img/logo-app-web.png">
+<meta name="robots" content="noindex">
+<style>
+  :root { --azul:#005296; --naranja:#F15A2A; --gris:#f2f4f7; --verde:#1b7f3b; --rojo:#b42318; --ambar:#b54708; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:17px; color:#1a1a1a; background:#fff; }
+  header { background:var(--azul); color:#fff; padding:12px 16px; border-bottom:4px solid var(--naranja); }
+  header h1 { font-size:1.15rem; margin:0; }
+  header p { margin:4px 0 0; font-size:.85rem; opacity:.9; }
+  main { padding:12px; max-width:900px; margin:0 auto; }
+  section { background:var(--gris); border-radius:10px; padding:12px; margin-bottom:12px; }
+  h2 { font-size:1rem; margin:0 0 8px; }
+  button, select, input[type=text] { font-size:1rem; padding:12px 14px; border-radius:8px; border:1px solid #c5ccd6; background:#fff; margin:4px 4px 4px 0; }
+  button { background:var(--azul); color:#fff; border:none; min-height:48px; }
+  button.sec { background:#fff; color:var(--azul); border:1px solid var(--azul); }
+  button:disabled { opacity:.45; }
+  .fila { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+  #visor { position:relative; background:#000; border-radius:10px; overflow:hidden; aspect-ratio: 4/3; max-height:60vh; width:100%; }
+  video { width:100%; height:100%; object-fit:cover; display:block; }
+  #marco { position:absolute; inset:18% 18%; border:3px solid rgba(255,255,255,.8); border-radius:12px; pointer-events:none; }
+  #estadoVisor { position:absolute; left:8px; bottom:8px; background:rgba(0,0,0,.6); color:#fff; font-size:.85rem; padding:4px 8px; border-radius:6px; }
+  .ok { color:var(--verde); font-weight:600; }
+  .mal { color:var(--rojo); font-weight:600; }
+  .aviso { color:var(--ambar); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:.85rem; background:#fff; }
+  th, td { border:1px solid #d9dee5; padding:4px 6px; text-align:left; vertical-align:top; }
+  #lectura { font-size:1.1rem; background:#fff; border-radius:8px; padding:10px; min-height:3em; word-break:break-all; }
+  dl { display:grid; grid-template-columns: max-content 1fr; gap:2px 10px; margin:0; font-size:.9rem; }
+  dt { font-weight:600; }
+  dd { margin:0; word-break:break-word; }
+  textarea { width:100%; min-height:120px; font-family:monospace; font-size:.8rem; }
+  .peq { font-size:.85rem; color:#444; }
+</style>
+</head>
+<body>
+<header>
+  <p style="margin:0 0 6px"><a href="../index.html" style="color:#fff">← Volver a App Automoción</a></p>
+  <h1>Laboratorio de cámara y escaneo · P2 / P3</h1>
+  <p>Página de pruebas técnicas · En proceso · Solo datos ficticios. Nada sale de este dispositivo: no se envía ni se guarda en ningún servidor.</p>
+</header>
+<main>
+
+<section>
+  <h2>1. Identificación de la prueba</h2>
+  <div class="fila">
+    <input type="text" id="dispositivo" placeholder="Dispositivo (ej.: Tableta 1, Móvil A)" maxlength="40">
+    <select id="prueba">
+      <option value="P2">P2 · página web normal</option>
+      <option value="P3">P3 · dentro de Apps Script</option>
+    </select>
+  </div>
+  <p class="peq">No escribas números de serie, IMEI ni nombres de personas.</p>
+</section>
+
+<section>
+  <h2>2. Diagnóstico automático</h2>
+  <dl id="diag"></dl>
+</section>
+
+<section>
+  <h2>3. Cámara</h2>
+  <div class="fila">
+    <select id="resolucion">
+      <option value="640x480">640 × 480</option>
+      <option value="1280x720" selected>1280 × 720 (recomendada)</option>
+      <option value="1920x1080">1920 × 1080</option>
+    </select>
+    <button id="btnAbrir">Abrir cámara trasera</button>
+    <button id="btnCambiar" class="sec" disabled>Cambiar cámara</button>
+    <button id="btnLinterna" class="sec" disabled>Linterna</button>
+    <button id="btnParar" class="sec" disabled>Detener</button>
+  </div>
+  <div id="visor"><video id="video" playsinline muted></video><div id="marco"></div><div id="estadoVisor">Cámara apagada</div></div>
+  <dl id="infoCamara" style="margin-top:8px"></dl>
+</section>
+
+<section>
+  <h2>4. Escaneo en vivo</h2>
+  <div class="fila">
+    <select id="motor">
+      <option value="auto">Motor: automático</option>
+      <option value="nativo">Motor: nativo del navegador</option>
+      <option value="zxing">Motor: ZXing (respaldo)</option>
+    </select>
+    <button id="btnEscanear" disabled>Empezar lectura</button>
+    <button id="btnSiguiente" class="sec" disabled>Siguiente lectura</button>
+  </div>
+  <p class="peq">Protocolo: pulsa "Empezar lectura", apunta a la etiqueta y espera el pitido. Anota la distancia y la luz en la observación. Para la siguiente etiqueta, pulsa "Siguiente lectura" (el cronómetro empieza de nuevo).</p>
+  <div class="fila">
+    <input type="text" id="observacion" placeholder="Observación (ej.: 3 cm, 30 cm, luz taller)" maxlength="80" style="flex:1">
+  </div>
+  <div id="lectura">Sin lecturas todavía.</div>
+</section>
+
+<section>
+  <h2>5. Respaldo: leer desde una foto</h2>
+  <p class="peq">Abre la cámara del sistema. Sirve para comprobar si la foto de la app de cámara es mejor que el vídeo, y cuánto pesa antes y después de reducirla a 1600 px. La foto no se sube a ningún sitio.</p>
+  <input type="file" id="foto" accept="image/*" capture="environment">
+  <dl id="infoFoto" style="margin-top:8px"></dl>
+</section>
+
+<section>
+  <h2>6. Resultados</h2>
+  <div style="overflow-x:auto"><table id="tabla"><thead><tr>
+    <th>#</th><th>Hora</th><th>Prueba</th><th>Dispositivo</th><th>Motor</th><th>Formato</th><th>Tipo</th><th>Valor</th><th>ms</th><th>Resolución</th><th>Observación</th>
+  </tr></thead><tbody></tbody></table></div>
+  <div class="fila" style="margin-top:8px">
+    <button id="btnCsv">Descargar CSV</button>
+    <button id="btnCopiar" class="sec">Copiar resultados</button>
+    <button id="btnBorrar" class="sec">Borrar resultados</button>
+  </div>
+  <textarea id="csvTexto" readonly placeholder="Si la descarga no funciona, el CSV aparece aquí para copiarlo."></textarea>
+</section>
+
+<p class="peq">App Automoción · IES San José · Grupo de Trabajo 6377 · laboratorio versión 0.2 · página de prueba, no es la aplicación. Lector de respaldo: barcode-detector y zxing-wasm (licencia MIT), zxing-cpp (Apache 2.0).</p>
+</main>
+
+<script type="module">
+// ------------------------------------------------------------
+// Laboratorio P2/P3: cámara, QR y códigos de barras.
+// Todo se ejecuta en el dispositivo. Los valores leídos se
+// muestran con textContent (nunca como HTML).
+// ------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const FORMATOS = ['qr_code', 'ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'data_matrix'];
+// Lector de respaldo (ZXing) alojado en la propia web del proyecto, sin servicios externos.
+// Desde Apps Script (P3) se carga por dirección completa; desde GitHub Pages, por ruta relativa.
+const VENDOR = /googleusercontent|script\.google/.test(location.hostname)
+  ? 'https://appautomocion.github.io/laboratorio/vendor/'
+  : new URL('vendor/', location.href).href;
+const ZXING_URL = VENDOR + 'ponyfill.js';
+const CLAVE_LS = 'lab_p2p3_resultados';
+const INTERVALO_MS = 150; // unas 6-7 lecturas por segundo: suficiente y ligero para tabletas de 3 GB
+
+let stream = null, track = null, camaras = [], idxCamara = -1, linterna = false;
+let detector = null, motorActivo = '', escaneando = false, t0 = 0, temporizador = null, tAbrir = 0;
+let resultados = cargar();
+
+// ---------- utilidades ----------
+function cargar() { try { return JSON.parse(localStorage.getItem(CLAVE_LS)) || []; } catch { return []; } }
+function guardar() { try { localStorage.setItem(CLAVE_LS, JSON.stringify(resultados)); } catch { /* sin almacenamiento local */ } }
+function fila(dl, k, v, clase) {
+  const dt = document.createElement('dt'); dt.textContent = k;
+  const dd = document.createElement('dd'); dd.textContent = v; if (clase) dd.className = clase;
+  dl.append(dt, dd);
+}
+function hora() { return new Date().toLocaleTimeString('es-ES'); }
+function pitido() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.frequency.value = 1200; g.gain.value = 0.15; o.connect(g); g.connect(ctx.destination);
+    o.start(); setTimeout(() => { o.stop(); ctx.close(); }, 120);
+  } catch {}
+  if (navigator.vibrate) navigator.vibrate(80);
+}
+function digitoControlEAN(cod) {
+  const d = cod.split('').map(Number); const ctrl = d.pop();
+  const suma = d.reverse().reduce((s, n, i) => s + n * (i % 2 === 0 ? 3 : 1), 0);
+  return (10 - (suma % 10)) % 10 === ctrl;
+}
+
+// Clasifica el texto leído según los formatos históricos del inventario
+// (para comprobar que los QR ya impresos seguirán sirviendo).
+const CAT_HERRAMIENTA = ['HMA', 'HME', 'HNH', 'DIA', 'MED', 'UTE'];
+function clasificar(texto, formato) {
+  let v = String(texto).trim();
+  try { // por si en el futuro el QR lleva una URL con el código dentro
+    const u = new URL(v); const p = u.searchParams.get('id') || u.searchParams.get('data');
+    if (p) v = p.trim();
+  } catch {}
+  const ficticio = /^(UBI)?99/.test(v) ? ' (ficticio)' : '';
+  if (/^UBI\d{2,3}[A-Z]{2}\d{3}$/.test(v)) return 'Ubicación, formato histórico' + ficticio;
+  const m = v.match(/^\d{2,3}[A-Z]{2}\d{3}([A-Z]{3})\d{2}$/);
+  if (m) return (CAT_HERRAMIENTA.includes(m[1]) ? 'Herramienta' : 'Fungible') + ', formato histórico' + ficticio;
+  if (/^\d{13}$/.test(v) || /^\d{8}$/.test(v) || /^\d{12}$/.test(v)) {
+    const ok = v.length === 12 ? digitoControlEAN('0' + v) : digitoControlEAN(v);
+    return (ok ? 'Código comercial válido' : 'Código numérico con dígito de control erróneo') + (/^2\d{12}$/.test(v) ? ' (uso interno, ficticio)' : '');
+  }
+  return 'Desconocido';
+}
+
+// ---------- diagnóstico ----------
+async function diagnostico() {
+  const dl = $('diag'); dl.textContent = '';
+  const enIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
+  fila(dl, 'Contexto', enIframe ? 'Dentro de un marco (iframe), como en Apps Script' : 'Página normal');
+  if (enIframe) $('prueba').value = 'P3';
+  fila(dl, 'Conexión segura (HTTPS)', window.isSecureContext ? 'Sí' : 'No: la cámara no funcionará', window.isSecureContext ? 'ok' : 'mal');
+  const fp = document.permissionsPolicy || document.featurePolicy;
+  if (fp && fp.allowsFeature) {
+    const permitida = fp.allowsFeature('camera');
+    fila(dl, 'Política del marco: cámara', permitida ? 'Permitida' : 'Bloqueada por el marco', permitida ? 'ok' : 'mal');
+  } else fila(dl, 'Política del marco: cámara', 'El navegador no lo informa');
+  fila(dl, 'Acceso a cámara (mediaDevices)', navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? 'Disponible' : 'No disponible', navigator.mediaDevices ? 'ok' : 'mal');
+  if ('BarcodeDetector' in window) {
+    try {
+      const f = await window.BarcodeDetector.getSupportedFormats();
+      fila(dl, 'Lector nativo de códigos', f.length ? 'Sí: ' + f.join(', ') : 'Existe pero sin formatos', f.includes('qr_code') ? 'ok' : 'aviso');
+    } catch { fila(dl, 'Lector nativo de códigos', 'Error al consultar', 'aviso'); }
+  } else fila(dl, 'Lector nativo de códigos', 'No: se usará ZXing', 'aviso');
+  const ua = navigator.userAgent;
+  const android = ua.match(/Android\s([\d.]+)/); const chrome = ua.match(/Chrome\/([\d.]+)/); const ios = ua.match(/OS (\d+)_(\d+)/);
+  fila(dl, 'Sistema', android ? 'Android ' + android[1] : ios ? 'iOS/iPadOS ' + ios[1] + '.' + ios[2] : (navigator.platform || 'desconocido'));
+  fila(dl, 'Navegador', chrome ? 'Chrome/Chromium ' + chrome[1] : ua.includes('Safari') ? 'Safari' : ua.includes('Firefox') ? 'Firefox' : 'Otro');
+  fila(dl, 'Memoria (aprox.)', navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'No informada');
+  fila(dl, 'Núcleos de CPU', navigator.hardwareConcurrency || 'No informado');
+  fila(dl, 'Pantalla', `${screen.width} × ${screen.height} · densidad ${window.devicePixelRatio}`);
+  fila(dl, 'Agente de usuario', ua);
+}
+
+// ---------- cámara ----------
+function restricciones() {
+  const [w, h] = $('resolucion').value.split('x').map(Number);
+  const video = { width: { ideal: w }, height: { ideal: h } };
+  if (idxCamara >= 0 && camaras[idxCamara]) video.deviceId = { exact: camaras[idxCamara].deviceId };
+  else video.facingMode = { ideal: 'environment' };
+  return { video, audio: false };
+}
+
+async function abrir() {
+  pararCamara();
+  const est = $('estadoVisor'); est.textContent = 'Abriendo…';
+  tAbrir = performance.now();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia(restricciones());
+  } catch (e) {
+    est.textContent = 'Error';
+    const dl = $('infoCamara'); dl.textContent = '';
+    const motivos = { NotAllowedError: 'Permiso denegado (por la persona o por el marco de la página)', NotFoundError: 'No se encuentra cámara', NotReadableError: 'La cámara está ocupada por otra app', OverconstrainedError: 'Resolución no admitida', SecurityError: 'Bloqueada por seguridad (marco o HTTPS)' };
+    fila(dl, 'Resultado', (motivos[e.name] || e.name) + ' · ' + (e.message || ''), 'mal');
+    registrar({ motor: '-', formato: '-', tipo: 'ERROR CÁMARA', valor: e.name, ms: '' });
+    return;
+  }
+  const v = $('video'); v.srcObject = stream; await v.play();
+  track = stream.getVideoTracks()[0];
+  const ms = Math.round(performance.now() - tAbrir);
+  if (!camaras.length) {
+    try { camaras = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); } catch {}
+  }
+  const s = track.getSettings ? track.getSettings() : {};
+  const c = track.getCapabilities ? track.getCapabilities() : {};
+  const dl = $('infoCamara'); dl.textContent = '';
+  fila(dl, 'Resultado', 'Cámara abierta en ' + ms + ' ms', 'ok');
+  fila(dl, 'Cámara', (track.label || 'sin nombre') + (s.facingMode ? ' · ' + s.facingMode : ''));
+  fila(dl, 'Resolución real', `${s.width || v.videoWidth} × ${s.height || v.videoHeight}` + (s.frameRate ? ` · ${Math.round(s.frameRate)} fps` : ''));
+  fila(dl, 'Enfoque', c.focusMode ? c.focusMode.join(', ') : 'No informado (posible foco fijo)', c.focusMode && c.focusMode.includes('continuous') ? 'ok' : 'aviso');
+  fila(dl, 'Linterna', c.torch ? 'Disponible' : 'No disponible desde el navegador', c.torch ? 'ok' : 'aviso');
+  fila(dl, 'Cámaras detectadas', String(camaras.length));
+  if (c.focusMode && c.focusMode.includes('continuous')) { try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch {} }
+  $('estadoVisor').textContent = `${s.width || v.videoWidth}×${s.height || v.videoHeight}`;
+  $('btnCambiar').disabled = camaras.length < 2; $('btnLinterna').disabled = !c.torch;
+  $('btnParar').disabled = false; $('btnEscanear').disabled = false;
+  registrar({ motor: '-', formato: '-', tipo: 'APERTURA CÁMARA', valor: track.label || '', ms });
+}
+
+function pararCamara() {
+  pararEscaneo();
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; track = null; linterna = false;
+  $('video').srcObject = null; $('estadoVisor').textContent = 'Cámara apagada';
+  ['btnLinterna', 'btnParar', 'btnEscanear', 'btnSiguiente'].forEach(id => $(id).disabled = true);
+}
+
+// ---------- detector ----------
+async function obtenerDetector() {
+  const pref = $('motor').value;
+  if (pref !== 'zxing' && 'BarcodeDetector' in window) {
+    try {
+      const sop = await window.BarcodeDetector.getSupportedFormats();
+      const f = FORMATOS.filter(x => sop.includes(x));
+      if (f.length) { motorActivo = 'nativo'; return new window.BarcodeDetector({ formats: f }); }
+    } catch {}
+    if (pref === 'nativo') throw new Error('Este navegador no tiene lector nativo');
+  }
+  $('lectura').textContent = 'Cargando ZXing…';
+  const mod = await import(ZXING_URL);
+  mod.setZXingModuleOverrides({ locateFile: (ruta, prefijo) => ruta.endsWith('.wasm') ? VENDOR + 'zxing_reader.wasm' : prefijo + ruta });
+  motorActivo = 'zxing';
+  return new mod.BarcodeDetector({ formats: FORMATOS });
+}
+
+async function empezarEscaneo() {
+  try { detector = await obtenerDetector(); }
+  catch (e) { $('lectura').textContent = 'No se pudo cargar el lector: ' + e.message; registrar({ motor: $('motor').value, formato: '-', tipo: 'ERROR LECTOR', valor: e.message, ms: '' }); return; }
+  escaneando = true; t0 = performance.now();
+  $('lectura').textContent = `Buscando código… (motor ${motorActivo})`;
+  $('btnEscanear').disabled = true; $('btnSiguiente').disabled = true;
+  bucle();
+}
+
+async function bucle() {
+  if (!escaneando) return;
+  const v = $('video');
+  if (v.readyState >= 2) {
+    try {
+      const cods = await detector.detect(v);
+      if (cods && cods.length && escaneando) {
+        const c = cods[0]; const ms = Math.round(performance.now() - t0);
+        escaneando = false; pitido();
+        const tipo = clasificar(c.rawValue, c.format);
+        const div = $('lectura'); div.textContent = '';
+        const b = document.createElement('strong'); b.textContent = c.rawValue;
+        div.append(b, document.createElement('br'), document.createTextNode(`${c.format} · ${tipo} · ${ms} ms · motor ${motorActivo}`));
+        registrar({ motor: motorActivo, formato: c.format, tipo, valor: c.rawValue, ms });
+        $('btnSiguiente').disabled = false;
+        return;
+      }
+    } catch (e) { /* fotograma no válido: se sigue intentando */ }
+  }
+  temporizador = setTimeout(bucle, INTERVALO_MS);
+}
+function pararEscaneo() { escaneando = false; clearTimeout(temporizador); }
+
+// ---------- foto de respaldo ----------
+async function procesarFoto(file) {
+  const dl = $('infoFoto'); dl.textContent = '';
+  if (!file) return;
+  const t = performance.now();
+  fila(dl, 'Foto original', `${(file.size / 1024 / 1024).toFixed(2)} MB · ${file.type || 'tipo desconocido'}`);
+  let bmp;
+  try { bmp = await createImageBitmap(file); } catch (e) { fila(dl, 'Error', 'No se pudo abrir la imagen: ' + e.name, 'mal'); return; }
+  fila(dl, 'Tamaño original', `${bmp.width} × ${bmp.height}`);
+  const escala = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * escala); cv.height = Math.round(bmp.height * escala);
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height); bmp.close && bmp.close();
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.8));
+  fila(dl, 'Reducida', `${cv.width} × ${cv.height} · ${(blob.size / 1024).toFixed(0)} KB · ${Math.round(performance.now() - t)} ms`, blob.size < 500 * 1024 ? 'ok' : 'aviso');
+  try {
+    const det = detector || await obtenerDetector();
+    const cods = await det.detect(cv);
+    if (cods.length) {
+      const c = cods[0]; fila(dl, 'Código en la foto', `${c.rawValue} · ${c.format}`, 'ok');
+      registrar({ motor: motorActivo + ' (foto)', formato: c.format, tipo: clasificar(c.rawValue, c.format), valor: c.rawValue, ms: Math.round(performance.now() - t) });
+    } else fila(dl, 'Código en la foto', 'No se encontró ninguno', 'aviso');
+  } catch (e) { fila(dl, 'Código en la foto', 'Lector no disponible: ' + e.message, 'mal'); }
+}
+
+// ---------- resultados ----------
+function registrar(r) {
+  const s = track && track.getSettings ? track.getSettings() : {};
+  resultados.push({
+    n: resultados.length + 1, hora: hora(), prueba: $('prueba').value, dispositivo: $('dispositivo').value.trim(),
+    motor: r.motor, formato: r.formato, tipo: r.tipo, valor: r.valor, ms: r.ms,
+    resolucion: s.width ? `${s.width}x${s.height}` : '', observacion: $('observacion').value.trim()
+  });
+  guardar(); pintar();
+}
+const COLS = ['n', 'hora', 'prueba', 'dispositivo', 'motor', 'formato', 'tipo', 'valor', 'ms', 'resolucion', 'observacion'];
+function pintar() {
+  const tb = document.querySelector('#tabla tbody'); tb.textContent = '';
+  resultados.slice().reverse().forEach(r => {
+    const tr = document.createElement('tr');
+    COLS.forEach(k => { const td = document.createElement('td'); td.textContent = r[k] ?? ''; tr.append(td); });
+    tb.append(tr);
+  });
+}
+function csv() {
+  const esc = (x) => { const s = String(x ?? ''); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return [COLS.join(';')].concat(resultados.map(r => COLS.map(k => esc(r[k])).join(';'))).join('\n');
+}
+
+// ---------- eventos ----------
+$('btnAbrir').addEventListener('click', () => { idxCamara = -1; abrir(); });
+$('btnCambiar').addEventListener('click', () => { idxCamara = (idxCamara + 1) % camaras.length; abrir(); });
+$('btnLinterna').addEventListener('click', async () => {
+  if (!track) return; linterna = !linterna;
+  try { await track.applyConstraints({ advanced: [{ torch: linterna }] }); } catch { linterna = false; }
+});
+$('btnParar').addEventListener('click', pararCamara);
+$('btnEscanear').addEventListener('click', empezarEscaneo);
+$('btnSiguiente').addEventListener('click', () => { $('observacion').value = ''; empezarEscaneo(); });
+$('motor').addEventListener('change', () => { detector = null; });
+$('foto').addEventListener('change', (e) => procesarFoto(e.target.files[0]));
+$('btnCsv').addEventListener('click', () => {
+  const texto = csv(); $('csvTexto').value = texto;
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + texto], { type: 'text/csv;charset=utf-8' }));
+    a.download = `lab_${$('prueba').value}_${($('dispositivo').value || 'dispositivo').replace(/[^\w-]+/g, '_')}.csv`;
+    document.body.append(a); a.click(); a.remove();
+  } catch {}
+});
+$('btnCopiar').addEventListener('click', async () => {
+  const texto = csv(); $('csvTexto').value = texto;
+  try { await navigator.clipboard.writeText(texto); $('btnCopiar').textContent = 'Copiado'; }
+  catch { $('csvTexto').select(); $('btnCopiar').textContent = 'Selecciona y copia el texto'; }
+  setTimeout(() => $('btnCopiar').textContent = 'Copiar resultados', 2500);
+});
+$('btnBorrar').addEventListener('click', () => { resultados = []; guardar(); pintar(); $('csvTexto').value = ''; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pararCamara(); }); // libera cámara y memoria
+
+diagnostico(); pintar();
+</script>
+</body>
+</html>

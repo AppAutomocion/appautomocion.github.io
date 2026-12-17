@@ -16,7 +16,9 @@
  *        pie: "Pie de foto descriptivo",
  *        ilustrativa: true
  *      }
- * 4. REGLA DE PRIVACIDAD: No incluir nombres personales, NIFs, firmas,
+ * 4. Campo opcional "alumnado": experimentación educativa prevista con alumnado
+ *    de CFGS en esa sesión (el alumnado no forma parte del GT).
+ * 5. REGLA DE PRIVACIDAD: No incluir nombres personales, NIFs, firmas,
  *    ubicaciones reales del taller, planos, existencias reales ni enlaces privados.
  */
 
@@ -27,8 +29,8 @@ window.PROYECTO_CONFIG = {
   curso: "2026/2027",
   horasTotales: 30,
   sesionesTotales: 15,
-  participantes: 8,
-  versionWeb: "1.1.0",
+  participantes: 8, // docentes del GT; el alumnado no se cuenta como participante
+  versionWeb: "1.2.0",
   ultimaActualizacion: "17/12/2026"
 };
 
@@ -96,6 +98,7 @@ window.PROYECTO_SESIONES = [
     estado: "prevista",
     resumen: "Diseño del modelo interno de codificación y etiquetado mediante códigos QR para vincular cada recurso a su espacio de almacenamiento privado.",
     acuerdos: [],
+    alumnado: "Preparación de una actividad práctica supervisada en la que el alumnado de CFGS localice herramientas y ubicaciones mediante códigos QR.",
     imagenes: []
   },
   {
@@ -140,6 +143,7 @@ window.PROYECTO_SESIONES = [
     estado: "prevista",
     resumen: "Incorporación de la lógica específica para materiales fungibles y consumibles de taller, diferenciándolos del equipamiento inventariable.",
     acuerdos: [],
+    alumnado: "Preparación de una actividad práctica supervisada de alta de materiales fungibles con lectores de códigos de barras y consulta de existencias por el alumnado de CFGS.",
     imagenes: []
   },
   {
@@ -184,6 +188,7 @@ window.PROYECTO_SESIONES = [
     estado: "prevista",
     resumen: "Simulación integral del flujo de trabajo en el taller, detección de fallos y optimización de la experiencia de uso.",
     acuerdos: [],
+    alumnado: "Actividad práctica supervisada con alumnado de CFGS: registro de préstamos, devoluciones y cambios de ubicación, y comunicación de incidencias.",
     imagenes: []
   },
   {
@@ -195,6 +200,7 @@ window.PROYECTO_SESIONES = [
     estado: "prevista",
     resumen: "Pruebas de aceptación, elaboración de guías de uso para el profesorado y documentación técnica de mantenimiento.",
     acuerdos: [],
+    alumnado: "Valoración de las actividades realizadas con el alumnado de CFGS como parte de la evaluación de la utilidad del sistema.",
     imagenes: []
   },
   {
